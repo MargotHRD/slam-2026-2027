@@ -2,7 +2,7 @@
 include("Modele/Modele.php");
 include("Controleur/Controleur.php");
 $controleur = new Controleur();
-$lesIncidents = $controleur->selectAll_incident();
+$lesIncidents = $controleur->selectAll_incidents();
 
 ?>
 
@@ -21,5 +21,3 @@ $lesIncidents = $controleur->selectAll_incident();
     
 </body>
 </html>
-
-

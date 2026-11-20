@@ -26,12 +26,13 @@ CREATE TABLE incident (
     statut VARCHAR(20) NOT NULL DEFAULT 'ouvert',
     utilisateur_id INT NOT NULL,
     categorie_id INT NOT NULL,
+    bloquant TINYINT DEFAULT 0,
     date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id),
     FOREIGN KEY (categorie_id) REFERENCES categorie(id)
 );
 
--- Le mot de passe de dÃ©monstration est : Demo123!
+-- Le mot de passe de démonstration est : Demo123!
 INSERT INTO utilisateur (
     nom,
     email,
@@ -58,9 +59,9 @@ INSERT INTO utilisateur (
 );
 
 INSERT INTO categorie (libelle) VALUES
-('MatÃ©riel'),
+('Matériel'),
 ('Logiciel'),
-('RÃ©seau'),
+('Réseau'),
 ('Compte utilisateur');
 
 INSERT INTO incident (
@@ -73,7 +74,7 @@ INSERT INTO incident (
 ) VALUES
 (
     'Wi-Fi impossible',
-    'Le poste ne se connecte plus au rÃ©seau.',
+    'Le poste ne se connecte plus au réseau.',
     'haute',
     'ouvert',
     1,
@@ -81,18 +82,17 @@ INSERT INTO incident (
 ),
 (
     'Erreur logiciel',
-    'Une erreur apparaÃ®t au lancement.',
+    'Une erreur apparaît au lancement.',
     'normale',
     'en_cours',
     1,
     2
 ),
 (
-    'Ã‰cran secondaire',
-    'Le deuxiÃ¨me Ã©cran ne s\'allume plus.',
+    'Écran secondaire',
+    'Le deuxième écran ne s\'allume plus.',
     'basse',
     'ouvert',
     2,
     1
 );
- 
