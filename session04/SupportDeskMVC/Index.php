@@ -1,8 +1,12 @@
 <?php
-include("Modele/Modele.php");
-include("Controleur/Controleur.php");
+require_once __DIR__ . '/Controleur/Controleur.php';
 $controleur = new Controleur();
 $lesIncidents = $controleur->selectAll_incidents();
+$lesCategories = $controleur->selectAll_categories();
+
+if (isset($_POST['Valider'])) {
+    $controleur->insert_incident($_POST);
+}
 
 ?>
 
@@ -14,6 +18,10 @@ $lesIncidents = $controleur->selectAll_incidents();
     <title>Help Desk</title>
 </head>
 <body>
+
+<h2>Créer un incident</h2>
+
+<?php include("Vue/Vue_Insert_Incident.php"); ?>
 
 <h2>Liste des incidents</h2>
 

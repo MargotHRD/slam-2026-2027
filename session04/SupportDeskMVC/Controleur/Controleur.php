@@ -16,6 +16,44 @@ class Controleur
     {
         return $this->unModele->selectAll_incidents();
     }
+
+      public function selectAll_categories()
+    {
+        return $this->unModele->selectAll_categories();
+    }
     
+    public function insert_incident($tab){
+    
+        $titre = trim($tab['titre'] ?? '');
+        $description = trim($tab['description'] ?? '');
+        $priorite = $tab['priorite'];
+        $categorie_id = (int) $tab['categorie_id'] ?? 0;
+        $erreur = [];
+
+        if ($titre === ''){
+            $erreur[] = "Veuillez remplir le champ titre";
+        }
+        if ($description === ''){
+            $erreur[] = "Veuillez remplir le champ description";
+        }
+        if (!in_array($priorite, ['basse', 'normale', 'haute'], true)){
+            $erreur[] = "La priorité est invalide";
+        }
+        if($categorie_id <= 0){
+            $erreur[] = "La catégorie est obligatoire";
+        }
+        
+        if ($erreur){
+            return $erreur;
+        }
+
+        return $this->unModele->insert_incident(
+            [
+                'titre' => $titre,
+                'description' => $description,
+                'priorite' => $priorite,
+                'categorie_id' => $categorie_id
+            ]);
+    }
 
 }

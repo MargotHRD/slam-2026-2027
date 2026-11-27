@@ -47,4 +47,24 @@ class Modele
         return $requete->fetchAll();
     }
 
+    public function selectAll_categories()
+    {
+        $sql = "SELECT * FROM categorie";
+
+        $requete = $this->pdo->prepare($sql);
+        $requete->execute();
+
+        return $requete->fetchAll();
+    }
+
+    public function insert_incident($tab){
+        
+        $sql = "INSERT INTO incident (titre, description, priorite, categorie_id)
+                VALUES (:titre, :description, :priorite, :categorie_id)";
+
+        $requete = $this->pdo->prepare($sql);
+
+        return $requete->execute();
+    }
+
 }
