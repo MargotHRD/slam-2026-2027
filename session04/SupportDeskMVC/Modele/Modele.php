@@ -34,6 +34,7 @@ class Modele
                     i.description,
                     i.priorite,
                     i.statut,
+                    i.bloquant,
                     i.date_creation,
                     c.libelle AS categorie
                 FROM incident i
@@ -59,12 +60,30 @@ class Modele
 
     public function insert_incident($tab){
         
-        $sql = "INSERT INTO incident (titre, description, priorite, categorie_id)
-                VALUES (:titre, :description, :priorite, :categorie_id)";
+        $sql = "INSERT INTO incident (titre, description, priorite,utilisateur_id, categorie_id, bloquant)
+                VALUES (:titre, :description, :priorite, 1,:categorie_id, :bloquant)";
 
         $requete = $this->pdo->prepare($sql);
 
-        return $requete->execute();
+        return $requete->execute([
+            ":titre"=>$tab["titre"],
+            ":description"=>$tab["description"],
+            ":priorite"=>$tab["priorite"],
+            ":categorie_id"=>$tab["categorie_id"],
+            ":bloquant"=>$tab["bloquant"],
+            ]);
+    }
+
+    public function selectUtilisateurByEmail($email)
+    {
+        $sql = "SELECT id, nom, email, mot_de_passe, role FROM utilisateur WHERE email = :email";
+
+        $requete = $this->pdo->prepare($sql);
+        $requete->execute([
+            ":email" => $email
+        ]);
+
+        return $requete->fetch();
     }
 
 }

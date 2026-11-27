@@ -4,5 +4,6 @@
     <td><?= (int) $incident["id"] ?></td>
     <td><?= htmlspecialchars($incident["titre"]) ?></td>
     <td><?= htmlspecialchars($incident["priorite"]) ?></td>
+    <td><?= $incident["bloquant"] ?></td>
 </tr>
 <?php endforeach; ?>

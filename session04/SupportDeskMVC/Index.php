@@ -26,6 +26,6 @@ if (isset($_POST['Valider'])) {
 <h2>Liste des incidents</h2>
 
 <?php include("Vue/Vue_Selectall_Incidents.php"); ?>
-    
 </body>
 </html>
+

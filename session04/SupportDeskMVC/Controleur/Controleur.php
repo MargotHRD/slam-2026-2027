@@ -11,6 +11,26 @@ class Controleur
         $this->unModele = new Modele();
     }
 
+    public function authentifier($email, $motDePasse){
+        $email=trim($email);
+        $utilisateur=$this->unModele
+        ->selectUtilisateurByEmail($email);
+
+        if ($utilisateur === false){
+            return false;
+        }
+
+        if (!password_verify(
+            $motDePasse,
+            $utilisateur["mot_de_passe"]
+        )){
+            return false
+        }
+
+        unset($utilisateur["mot_de_passe"]);
+        return $utilisateur;
+    }
+
 
     public function selectAll_incidents()
     {
@@ -28,6 +48,7 @@ class Controleur
         $description = trim($tab['description'] ?? '');
         $priorite = $tab['priorite'];
         $categorie_id = (int) $tab['categorie_id'] ?? 0;
+        $bloquant = (int) $tab['bloquant'] ?? 0;
         $erreur = [];
 
         if ($titre === ''){
@@ -52,7 +73,8 @@ class Controleur
                 'titre' => $titre,
                 'description' => $description,
                 'priorite' => $priorite,
-                'categorie_id' => $categorie_id
+                'categorie_id' => $categorie_id,
+                'bloquant' => $bloquant
             ]);
     }
 

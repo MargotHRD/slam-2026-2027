@@ -47,5 +47,12 @@
         </select>
     </p>
 
+    <p>
+        <label for="bloquant">
+            incident bloquant ?
+            <input type="checkbox" name="bloquant" value="1">
+        </label>
+    </p>
+
     <button type="submit" name="Valider">Créer l'incident</button>
 </form>
