@@ -1,0 +1,59 @@
+J'ai réalisé plusieurs test afin de savoir si les deux fonctions ont bien été modifié : 
+
+Les tests que j'ai réalisé moi-même : 
+
+1- Je me suis connecté avec le compte karim@example.com selon la bdd, celui-ci n'a crée qu'un seul ticket
+qui est "ecran secondaire". Ainsi, lorsque je suis connecté avec son compte, il n'y a que ce ticket qui 
+s'affiche
+
+2- Je me connecte avec le compte alice@example.com. Il y a également que ses tickets qui s'affiche
+
+3- Je crée un ticket avec le compte d'Alice, celui ci s'affiche bien sur le compte d'Alice et pas sur le
+compte de Karim. 
+
+Les tests réalisé à l'IA : 
+
+Script dans test_incidents.php
+```
+C:\xampp\php\php.exe test\test_incidents.php
+```
+
+Ce que tu dois voir si tout va bien
+
+```
+OK     Connexion à la base
+OK     Alice voit exactement 2 incidents
+...
+Bilan : tous les tests sont OK.
+```
+
+Ce que le script vérifie
+- Alice voit ses 2 incidents, et pas celui de Karim.
+- Karim voit uniquement le sien.
+- Un utilisateur inexistant ne voit rien.
+- Une création faite par Karim lui est bien rattachée, et n'apparaît pas chez Alice.
+- Un titre vide ou une priorité invalide renvoie un message d'erreur.
+- Une insertion sans utilisateur est refusée par la base.
+
+________________________________________________________________________
+
+Résultat du script : 
+
+C:\xampp\htdocs\slam-2026-2027\session04\SupportDesk>C:\xampp\php\php.exe test\test_incidents.php
+OK     Connexion à la base
+OK     Alice voit exactement 2 incidents
+OK     Alice voit "Wi-Fi impossible"
+OK     Alice ne voit pas "Écran secondaire"
+OK     Karim voit exactement 1 incident
+OK     Karim voit "Écran secondaire"
+OK     Utilisateur inconnu (999) ne voit aucun incident
+OK     Création valide : aucune erreur retournée
+OK     Karim a un incident de plus
+OK     Le nouvel incident apparaît chez Karim
+OK     Alice n'a pas reçu l'incident de Karim
+OK     Titre vide : message d'erreur retourné
+OK     Priorité invalide : message d'erreur retourné
+OK     Insertion sans utilisateur refusée
+
+Bilan : tous les tests sont OK.
+
